@@ -4,9 +4,6 @@
  */
 package proyectosqlite.angela;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
 import java.util.Scanner;
 
 /**
@@ -17,8 +14,9 @@ public class ProyectoSQLiteAngela {
 
     /**
      * @param args the command line arguments
+     * @throws java.lang.ClassNotFoundException
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ClassNotFoundException {
         Scanner sc = new Scanner(System.in);
         int opcion;
         do {
@@ -27,6 +25,11 @@ public class ProyectoSQLiteAngela {
             System.out.println("2 --- Añadir nueva película ");
             System.out.println("3 --- Modificar película ");
             System.out.println("4 --- Eliminar película ");
+            System.out.println("5 --- Listar géneros");
+            System.out.println("6 --- Nuevo género");
+            System.out.println("7 --- Listar directores");
+            System.out.println("8 --- Nuevo director");
+            System.out.println("9 --- Listar películas por género");
             System.out.println("0 --- SALIR DEL MENÚ");
             System.out.println("Seleccione una opción del menú: ");
             opcion = sc.nextInt();
@@ -40,6 +43,16 @@ public class ProyectoSQLiteAngela {
                     modificarPelicula.ejecutar(sc);
                 case 4 ->
                     eliminarPelicula.ejecutar(sc);
+                case 5 ->
+                    listarGeneros.ejecutar();
+                case 6 ->
+                    nuevoGenero.ejecutar(sc);
+                case 7 ->
+                    listarDirectores.ejecutar();
+                case 8 ->
+                    nuevoDirector.ejecutar(sc);
+                case 9 ->
+                    listarPeliculasXGenero.ejecutar(sc);
                 case 0 ->
                     System.out.println("Ten un buen día. ¡Hasta pronto!");
                 default ->

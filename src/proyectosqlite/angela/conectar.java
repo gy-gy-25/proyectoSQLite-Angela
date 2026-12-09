@@ -14,11 +14,10 @@ import java.sql.SQLException;
  * @author Angela Jimenez Rubio
  */
 public class conectar {
-    
-    private static final String URL = "jdbc:sqlite:peliculas.db";
-    
+
     public static Connection conexionBD() throws SQLException {
-        Connection conn = DriverManager.getConnection(URL);
+        String url = "jdbc:sqlite:peliculas.db";
+        Connection conn = DriverManager.getConnection(url);
         try (Statement stmt = conn.createStatement()) {
             stmt.execute("PRAGMA foreign_keys = ON;");
         }
